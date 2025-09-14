@@ -1,0 +1,482 @@
+import { useState } from "react";
+import { Menu, X, ChefHat, BookOpen, Users, Mail, Home, Phone, MapPin, Clock } from "lucide-react";
+
+const GastronomicCoursesPage = () => {
+  const [activeTab, setActiveTab] = useState("quien-soy");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navigationItems = [
+    { id: "quien-soy", label: "Quién soy", icon: <Home className="w-5 h-5" /> },
+    { id: "cursos", label: "Cursos", icon: <BookOpen className="w-5 h-5" /> },
+    { id: "recetas", label: "Recetas", icon: <ChefHat className="w-5 h-5" /> },
+    { id: "clases-presenciales", label: "Clases presenciales", icon: <Users className="w-5 h-5" /> },
+    { id: "personal-chef", label: "Personal chef", icon: <ChefHat className="w-5 h-5" /> },
+    { id: "contactos", label: "Contactos", icon: <Mail className="w-5 h-5" /> },
+  ];
+
+  return (
+    <div className="min-h-screen bg-amber-50">
+      {/* Header */}
+      <header className="bg-white shadow-md sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center space-x-2">
+              <ChefHat className="w-8 h-8 text-amber-600" />
+              <h1 className="text-2xl font-bold text-amber-800">Escuela Gastronómica</h1>
+            </div>
+            
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex space-x-6">
+              {navigationItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex items-center space-x-1 px-3 py-2 rounded-lg transition-colors ${
+                    activeTab === item.id
+                      ? "bg-amber-100 text-amber-800 font-medium"
+                      : "text-gray-600 hover:text-amber-700 hover:bg-amber-50"
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </nav>
+
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {mobileMenuOpen && (
+            <nav className="md:hidden mt-4 pb-4">
+              <div className="grid grid-cols-1 gap-2">
+                {navigationItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                      activeTab === item.id
+                        ? "bg-amber-100 text-amber-800 font-medium"
+                        : "text-gray-600 hover:text-amber-700 hover:bg-amber-50"
+                    }`}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            </nav>
+          )}
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-8">
+        {/* Hero Section */}
+        <section className="mb-16 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-amber-800 mb-6">
+              Descubre el Arte de la Cocina
+            </h2>
+            <p className="text-xl text-gray-600 mb-8">
+              Aprende técnicas culinarias profesionales con nuestros cursos especializados
+            </p>
+            <div className="relative rounded-2xl overflow-hidden shadow-xl">
+              <img 
+                src="https://placehold.co/1200x600" 
+                alt="Chef profesional preparando un plato gourmet en una cocina moderna con ingredientes frescos"
+                className="w-full h-64 md:h-96 object-cover"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Content Sections */}
+        {activeTab === "quien-soy" && (
+          <section className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-amber-800 mb-6">Quién Soy</h2>
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <p className="text-gray-700 mb-4 text-lg">
+                  Soy Chef María Rodríguez, con más de 15 años de experiencia en la industria gastronómica. 
+                  Me especializo en cocina mediterránea y técnicas modernas de preparación.
+                </p>
+                <p className="text-gray-700 mb-4 text-lg">
+                  Mi pasión por la cocina comenzó desde pequeña, heredando recetas familiares que he perfeccionado 
+                  a lo largo de mi carrera profesional en algunos de los mejores restaurantes de España.
+                </p>
+                <p className="text-gray-700 text-lg">
+                  Mi misión es compartir este conocimiento contigo y ayudarte a desarrollar tus habilidades culinarias.
+                </p>
+              </div>
+              <div className="rounded-2xl overflow-hidden shadow-lg">
+                <img 
+                  src="https://placehold.co/600x400" 
+                  alt="Retrato de Chef María Rodríguez sonriendo con atuendo profesional de cocina y gorro de chef"
+                  className="w-full h-64 md:h-80 object-cover"
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeTab === "cursos" && (
+          <section className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold text-amber-800 mb-8">Nuestros Cursos</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src="https://placehold.co/400x300" 
+                    alt="Curso de cocina básica mostrando diversos utensilios e ingredientes frescos organizados"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-amber-800 mb-2">Cocina Básica</h3>
+                  <p className="text-gray-600 mb-4">
+                    Aprende técnicas fundamentales de cocina desde cero. Perfecto para principiantes.
+                  </p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-amber-600 font-semibold">€199</span>
+                    <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                      Más información
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src="https://placehold.co/400x300" 
+                    alt="Curso de repostería con pasteles y postres decorados elegantemente en display"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-amber-800 mb-2">Repostería Creativa</h3>
+                  <p className="text-gray-600 mb-4">
+                    Domina el arte de la repostería con técnicas profesionales y decoración avanzada.
+                  </p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-amber-600 font-semibold">€249</span>
+                    <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                      Más información
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src="https://placehold.co/400x300" 
+                    alt="Curso de cocina internacional con platos étnicos variados y especias exóticas"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-amber-800 mb-2">Cocina Internacional</h3>
+                  <p className="text-gray-600 mb-4">
+                    Explora sabores del mundo con recetas auténticas de diferentes culturas culinarias.
+                  </p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-amber-600 font-semibold">€299</span>
+                    <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                      Más información
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeTab === "recetas" && (
+          <section className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold text-amber-800 mb-8">Recetas Destacadas</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-white rounded-xl shadow-md overflow-hidden">
+                <div className="h-64 overflow-hidden">
+                  <img 
+                    src="https://placehold.co/600x400" 
+                    alt="Paella valenciana tradicional en paellera de hierro con mariscos y azafrán"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-amber-800 mb-2">Paella Valenciana</h3>
+                  <p className="text-gray-600 mb-4">
+                    La auténtica paella valenciana con todos los secretos para conseguir el punto perfecto.
+                  </p>
+                  <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                    Ver receta completa
+                  </button>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl shadow-md overflow-hidden">
+                <div className="h-64 overflow-hidden">
+                  <img 
+                    src="https://placehold.co/600x400" 
+                    alt="Tarta de Santiago decorada con azúcar glass y cruz de Santiago en polvo"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-amber-800 mb-2">Tarta de Santiago</h3>
+                  <p className="text-gray-600 mb-4">
+                    Postre tradicional gallego con almendras, simple pero lleno de sabor y tradición.
+                  </p>
+                  <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                    Ver receta completa
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeTab === "clases-presenciales" && (
+          <section className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-amber-800 mb-8">Clases Presenciales</h2>
+            <div className="bg-white rounded-xl shadow-md p-8 mb-8">
+              <h3 className="text-2xl font-semibold text-amber-700 mb-4">Nuestro Estudio</h3>
+              <div className="grid md:grid-cols-2 gap-8 mb-6">
+                <div>
+                  <p className="text-gray-700 mb-4">
+                    Nuestro estudio de cocina está equipado con tecnología moderna y todo el equipo 
+                    profesional necesario para que aprendas en las mejores condiciones.
+                  </p>
+                  <ul className="space-y-2 text-gray-700">
+                    <li>• Estaciones individuales completamente equipadas</li>
+                    <li>• Capacidad para grupos pequeños (máx. 8 personas)</li>
+                    <li>• Ingredientes frescos y de alta calidad</li>
+                    <li>• Ambiente climatizado y seguro</li>
+                  </ul>
+                </div>
+                <div className="rounded-xl overflow-hidden">
+                  <img 
+                    src="https://placehold.co/600x400" 
+                    alt="Estudio de cocina moderno con múltiples estaciones de trabajo y equipos profesionales"
+                    className="w-full h-64 object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-amber-100 rounded-xl p-8">
+              <h3 className="text-2xl font-semibold text-amber-800 mb-4">Próximas Clases</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center py-3 border-b border-amber-200">
+                  <div>
+                    <h4 className="font-semibold">Taller de Tapas Españolas</h4>
+                    <p className="text-gray-600">15 de Noviembre, 2024 - 18:00h</p>
+                  </div>
+                  <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                    Reservar
+                  </button>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-amber-200">
+                  <div>
+                    <h4 className="font-semibold">Curso de Cocina Navideña</h4>
+                    <p className="text-gray-600">5 de Diciembre, 2024 - 17:00h</p>
+                  </div>
+                  <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                    Reservar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeTab === "personal-chef" && (
+          <section className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-amber-800 mb-8">Servicio de Personal Chef</h2>
+            <div className="grid md:grid-cols-2 gap-8 mb-8">
+              <div>
+                <h3 className="text-2xl font-semibold text-amber-700 mb-4">Experiencias Culinarias Personalizadas</h3>
+                <p className="text-gray-700 mb-4">
+                  Ofrezco servicios de personal chef para eventos especiales, cenas íntimas o 
+                  experiencias culinarias únicas en la comodidad de tu hogar.
+                </p>
+                <ul className="space-y-2 text-gray-700 mb-6">
+                  <li>• Menús personalizados según tus preferencias</li>
+                  <li>• Cenas románticas y eventos especiales</li>
+                  <li>• Clases privadas en tu propia cocina</li>
+                  <li>• Servicio de catering para pequeñas reuniones</li>
+                </ul>
+                <button className="bg-amber-500 text-white px-6 py-3 rounded-lg hover:bg-amber-600 transition-colors">
+                  Solicitar presupuesto
+                </button>
+              </div>
+              <div className="rounded-xl overflow-hidden">
+                <img 
+                  src="https://placehold.co/600x400" 
+                  alt="Chef profesional preparando una cena elegante en cocina doméstica con ingredientes selectos"
+                  className="w-full h-64 md:h-80 object-cover"
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeTab === "contactos" && (
+          <section className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-amber-800 mb-8">Contacto</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-2xl font-semibold text-amber-700 mb-6">Información de Contacto</h3>
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4">
+                    <Mail className="w-6 h-6 text-amber-600 mt-1" />
+                    <div>
+                      <strong className="text-amber-600 block mb-1">Email:</strong>
+                      <p className="text-gray-700">info@escuelagastronomica.com</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-4">
+                    <Phone className="w-6 h-6 text-amber-600 mt-1" />
+                    <div>
+                      <strong className="text-amber-600 block mb-1">Teléfono:</strong>
+                      <p className="text-gray-700">+34 912 345 678</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-4">
+                    <MapPin className="w-6 h-6 text-amber-600 mt-1" />
+                    <div>
+                      <strong className="text-amber-600 block mb-1">Dirección:</strong>
+                      <p className="text-gray-700">
+                        Calle de la Cocina, 123<br />
+                        28001 Madrid, España
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-4">
+                    <Clock className="w-6 h-6 text-amber-600 mt-1" />
+                    <div>
+                      <strong className="text-amber-600 block mb-1">Horario:</strong>
+                      <p className="text-gray-700">
+                        Lunes a Viernes: 9:00 - 18:00<br />
+                        Sábados: 10:00 - 14:00<br />
+                        Domingos: Cerrado
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-semibold text-amber-700 mb-4">Envíanos un mensaje</h3>
+                <form className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Nombre completo
+                    </label>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                      placeholder="Tu nombre"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                      placeholder="tu@email.com"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Mensaje
+                    </label>
+                    <textarea
+                      rows={4}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                      placeholder="Escribe tu mensaje aquí..."
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full bg-amber-500 text-white py-3 rounded-lg hover:bg-amber-600 transition-colors font-semibold"
+                  >
+                    Enviar mensaje
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-amber-800 text-white py-12 mt-16">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <ChefHat className="w-8 h-8 text-amber-300" />
+                <h3 className="text-xl font-bold">Escuela Gastronómica</h3>
+              </div>
+              <p className="text-amber-200">
+                Descubre el arte de la cocina con nuestros cursos especializados y experiencias culinarias únicas.
+              </p>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Enlaces rápidos</h4>
+              <ul className="space-y-2">
+                {navigationItems.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      onClick={() => setActiveTab(item.id)}
+                      className="text-amber-200 hover:text-white transition-colors"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Síguenos</h4>
+              <div className="flex space-x-4">
+                <button className="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+                  <span className="sr-only">Facebook</span>
+                  <span className="text-sm font-semibold">FB</span>
+                </button>
+                <button className="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+                  <span className="sr-only">Instagram</span>
+                  <span className="text-sm font-semibold">IG</span>
+                </button>
+                <button className="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+                  <span className="sr-only">YouTube</span>
+                  <span className="text-sm font-semibold">YT</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-amber-700 mt-8 pt-8 text-center">
+            <p className="text-amber-300">
+              © 2024 Escuela Gastronómica. Todos los derechos reservados.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default GastronomicCoursesPage;
